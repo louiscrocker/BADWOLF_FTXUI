@@ -10,7 +10,7 @@ class FtxuiConan(ConanFile):
     description = "FTXUI BadWolf — Functional Terminal (X) User Interface"
     license = "MIT"
     url = "https://github.com/conan-io/conan-center-index"
-    homepage = "https://github.com/louiscrocker/FTXUI_BADWOLF"
+    homepage = "https://github.com/louiscrocker/BADWOLF_FTXUI"
     topics = ("tui", "terminal", "ui", "cpp20")
     package_type = "library"
     settings = "os", "compiler", "build_type", "arch"
@@ -37,7 +37,7 @@ class FtxuiConan(ConanFile):
     def source(self):
         get(
             self,
-            f"https://github.com/louiscrocker/FTXUI_BADWOLF/archive/refs/tags/v{self.version}.tar.gz",
+            f"https://github.com/louiscrocker/BADWOLF_FTXUI/archive/refs/tags/v{self.version}.tar.gz",
             strip_root=True,
         )
 

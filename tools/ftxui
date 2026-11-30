@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ftxui — Project scaffolding and utility tool for FTXUI BadWolf
-# https://github.com/louiscrocker/FTXUI_BADWOLF
+# https://github.com/louiscrocker/BADWOLF_FTXUI
 #
 # Usage:
 #   ftxui new <name>           Create a new FTXUI C++ project

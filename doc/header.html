@@ -47,7 +47,7 @@
     // "examples/<...>
     //
     // Add a "demo" link toward.
-    // https://louiscrocker.github.io/FTXUI_BADWOLF/examples/?file=<...>
+    // https://louiscrocker.github.io/BADWOLF_FTXUI/examples/?file=<...>
     const examples = document.querySelectorAll("a")
     examples.forEach((example) => {
       if (!example.textContent.startsWith("examples/")) {
@@ -59,7 +59,7 @@
 
       const a = document.createElement("a");
       a.textContent = "[demo]";
-      a.href = "https://louiscrocker.github.io/FTXUI_BADWOLF/examples/?file=" + exampleName;
+      a.href = "https://louiscrocker.github.io/BADWOLF_FTXUI/examples/?file=" + exampleName;
       a.style.marginRight= "1em";
       a.style.fontWeight = "bold";
 
@@ -77,7 +77,7 @@
       // Create a link to the demo.
       const a = document.createElement("a");
       a.textContent = "[demo]";
-      a.href = "https://louiscrocker.github.io/FTXUI_BADWOLF/examples/?file=" + example;
+      a.href = "https://louiscrocker.github.io/BADWOLF_FTXUI/examples/?file=" + example;
       a.style.marginLeft = "1em";
       a.style.fontWeight = "bold";
       a.style.display = "inline-block";

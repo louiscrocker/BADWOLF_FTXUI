@@ -31,7 +31,7 @@ console = Console()
 # ---------------------------------------------------------------------------
 # Config & Constants
 # ---------------------------------------------------------------------------
-FTXUI_REPO_URL = "git@github.com:louiscrocker/FTXUI_BADWOLF.git"
+FTXUI_REPO_URL = "git@github.com:louiscrocker/BADWOLF_FTXUI.git"
 TRANSLATIONS_REPO_URL = "git@github.com:ArthurSonzogni/ftxui-translations.git"
 MODEL = "gemini-2.5-flash"
 

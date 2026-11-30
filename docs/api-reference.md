@@ -754,4 +754,4 @@ auto canvas = ftxui::ui::WebGLCanvas(width, height);
 
 ---
 
-*Generated for FTXUI BadWolf 1.0.0 — https://louiscrocker.github.io/FTXUI_BADWOLF/*
+*Generated for FTXUI BadWolf 1.0.0 — https://louiscrocker.github.io/BADWOLF_FTXUI/*

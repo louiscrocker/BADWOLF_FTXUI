@@ -1,14 +1,14 @@
 class FtxuiBadwolf < Formula
   desc "CLI tool and TUI framework for building terminal applications (FTXUI BadWolf)"
-  homepage "https://github.com/louiscrocker/FTXUI_BADWOLF"
+  homepage "https://github.com/louiscrocker/BADWOLF_FTXUI"
   version "1.0.0"
   license "MIT"
 
   # Source tarball — update SHA256 when releasing
-  url "https://github.com/louiscrocker/FTXUI_BADWOLF/archive/refs/tags/v#{version}.tar.gz"
+  url "https://github.com/louiscrocker/BADWOLF_FTXUI/archive/refs/tags/v#{version}.tar.gz"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000" # placeholder
 
-  head "https://github.com/louiscrocker/FTXUI_BADWOLF.git", branch: "main"
+  head "https://github.com/louiscrocker/BADWOLF_FTXUI.git", branch: "main"
 
   depends_on "cmake" => :build
   depends_on :macos

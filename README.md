@@ -1,9 +1,9 @@
 <p align="center">
   <a href="#"><img src="https://img.shields.io/badge/c++-%2300599C.svg?style=flat&logo=c%2B%2B&logoColor=white" alt="C++"></a>
-  <a href="http://opensource.org/licenses/MIT"><img src="https://img.shields.io/github/license/louiscrocker/FTXUI_BADWOLF?color=black" alt="MIT License"></a>
-  <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/actions"><img src="https://github.com/louiscrocker/FTXUI_BADWOLF/actions/workflows/build.yaml/badge.svg" alt="Build"></a>
-  <a href="https://codecov.io/gh/louiscrocker/FTXUI_BADWOLF"><img src="https://codecov.io/gh/louiscrocker/FTXUI_BADWOLF/branch/master/graph/badge.svg?token=C41FdRpNVA" alt="Coverage"></a>
-  <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/stargazers"><img src="https://img.shields.io/github/stars/louiscrocker/FTXUI_BADWOLF" alt="Stars"></a>
+  <a href="http://opensource.org/licenses/MIT"><img src="https://img.shields.io/github/license/louiscrocker/BADWOLF_FTXUI?color=black" alt="MIT License"></a>
+  <a href="https://github.com/louiscrocker/BADWOLF_FTXUI/actions"><img src="https://github.com/louiscrocker/BADWOLF_FTXUI/actions/workflows/build.yaml/badge.svg" alt="Build"></a>
+  <a href="https://codecov.io/gh/louiscrocker/BADWOLF_FTXUI"><img src="https://codecov.io/gh/louiscrocker/BADWOLF_FTXUI/branch/master/graph/badge.svg?token=C41FdRpNVA" alt="Coverage"></a>
+  <a href="https://github.com/louiscrocker/BADWOLF_FTXUI/stargazers"><img src="https://img.shields.io/github/stars/louiscrocker/BADWOLF_FTXUI" alt="Stars"></a>
   <a href="https://repology.org/project/ftxui/versions"><img src="https://repology.org/badge/latest-versions/ftxui.svg" alt="Packaged versions"></a>
 </p>
 
@@ -34,7 +34,7 @@
   <img src="doc/demos/command_palette.gif" width="49%" alt="A command palette opened with Ctrl+P, filtering as the user types">
 </p>
 <p align="center">
-  <b><a href="https://louiscrocker.github.io/FTXUI_BADWOLF/">Try it in your browser</a></b>: the examples, compiled to WebAssembly.
+  <b><a href="https://louiscrocker.github.io/BADWOLF_FTXUI/">Try it in your browser</a></b>: the examples, compiled to WebAssembly.
 </p>
 
 **FTXUI BadWolf** is a cross-platform, zero-dependency C++ library for terminal UIs. Its functional
@@ -68,7 +68,7 @@ charts, maps, reactive state, SQL, networking, physics, and more.
 ```cmake
 include(FetchContent)
 FetchContent_Declare(ftxui
-  GIT_REPOSITORY https://github.com/louiscrocker/FTXUI_BADWOLF
+  GIT_REPOSITORY https://github.com/louiscrocker/BADWOLF_FTXUI
   GIT_TAG main
 )
 ```
@@ -261,7 +261,7 @@ SetTheme(Theme::Dark()
 
 Six small games ship in `apps/`, each one source file you can read in a
 sitting. They run in a terminal on Linux, macOS and Windows, and
-[in your browser](https://louiscrocker.github.io/FTXUI_BADWOLF/#games).
+[in your browser](https://louiscrocker.github.io/BADWOLF_FTXUI/#games).
 
 <p align="center">
   <img src="doc/demos/ftsnake.gif" width="49%" alt="ftsnake: a snake drawn in braille dots chasing food">
@@ -302,7 +302,7 @@ Each starts in a self-playing demo; press Enter to play.
 ```cmake
 include(FetchContent)
 FetchContent_Declare(ftxui
-  GIT_REPOSITORY https://github.com/louiscrocker/FTXUI_BADWOLF
+  GIT_REPOSITORY https://github.com/louiscrocker/BADWOLF_FTXUI
   GIT_TAG main   # or a specific release tag
 )
 FetchContent_MakeAvailable(ftxui)
@@ -431,8 +431,8 @@ You can use any layer independently, or build from the top down with `ftxui::ui`
 
 | Resource | Link |
 |---|---|
-| Website | [louiscrocker.github.io/FTXUI_BADWOLF](https://louiscrocker.github.io/FTXUI_BADWOLF/) |
-| API Reference | [louiscrocker.github.io/FTXUI_BADWOLF/api](https://louiscrocker.github.io/FTXUI_BADWOLF/api/) |
+| Website | [louiscrocker.github.io/BADWOLF_FTXUI](https://louiscrocker.github.io/BADWOLF_FTXUI/) |
+| API Reference | [louiscrocker.github.io/BADWOLF_FTXUI/api](https://louiscrocker.github.io/BADWOLF_FTXUI/api/) |
 | Getting Started | [doc/getting-started.md](doc/getting-started.md) |
 | Cookbook (30+ recipes) | [doc/cookbook.md](doc/cookbook.md) |
 | High-Level UI Layer | [doc/ui-layer.md](doc/ui-layer.md) |
@@ -440,11 +440,11 @@ You can use any layer independently, or build from the top down with `ftxui::ui`
 | Migrating from Bubbletea | [doc/migration-bubbletea.md](doc/migration-bubbletea.md) |
 | Migrating from Textual | [doc/migration-textual.md](doc/migration-textual.md) |
 | Migrating from Ratatui | [doc/migration-ratatui.md](doc/migration-ratatui.md) |
-| Live Examples (WASM) | [louiscrocker.github.io/FTXUI_BADWOLF/examples](https://louiscrocker.github.io/FTXUI_BADWOLF/examples/) |
+| Live Examples (WASM) | [louiscrocker.github.io/BADWOLF_FTXUI/examples](https://louiscrocker.github.io/BADWOLF_FTXUI/examples/) |
 | CMake Starter Project | [ftxui-starter](https://github.com/ArthurSonzogni/ftxui-starter) |
 | Bazel Starter Project | [ftxui-bazel](https://github.com/ArthurSonzogni/ftxui-bazel) |
 
-Available in: [English](https://louiscrocker.github.io/FTXUI_BADWOLF/api/) · [Français](https://louiscrocker.github.io/FTXUI_BADWOLF/api/fr/) · [Español](https://louiscrocker.github.io/FTXUI_BADWOLF/api/es/) · [繁體中文](https://louiscrocker.github.io/FTXUI_BADWOLF/api/zh-TW/) · [简体中文](https://louiscrocker.github.io/FTXUI_BADWOLF/api/zh-CH/) · [日本語](https://louiscrocker.github.io/FTXUI_BADWOLF/api/ja/)
+Available in: [English](https://louiscrocker.github.io/BADWOLF_FTXUI/api/) · [Français](https://louiscrocker.github.io/BADWOLF_FTXUI/api/fr/) · [Español](https://louiscrocker.github.io/BADWOLF_FTXUI/api/es/) · [繁體中文](https://louiscrocker.github.io/BADWOLF_FTXUI/api/zh-TW/) · [简体中文](https://louiscrocker.github.io/BADWOLF_FTXUI/api/zh-CH/) · [日本語](https://louiscrocker.github.io/BADWOLF_FTXUI/api/ja/)
 
 ---
 

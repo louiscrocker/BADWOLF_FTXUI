@@ -21,15 +21,15 @@
 // voice_theme, nl_theme, codegen, wasm_bridge, web_bridge.
 //
 // FTXUI BadWolf — Functional Terminal (X) User Interface
-// https://github.com/louiscrocker/FTXUI_BADWOLF
+// https://github.com/louiscrocker/BADWOLF_FTXUI
 // Built on FTXUI by Arthur Sonzogni: https://github.com/ArthurSonzogni/FTXUI
 //
 // Copyright 2019 Arthur Sonzogni. All rights reserved.
 // Copyright 2026 Lou Crocker / BADWOLF Software LLC. All rights reserved.
 // License: MIT
 // =============================================================================
-#ifndef FTXUI_BADWOLF_HPP
-#define FTXUI_BADWOLF_HPP
+#ifndef BADWOLF_FTXUI_HPP
+#define BADWOLF_FTXUI_HPP
 
 
 // ---- ftxui/util/autoreset.hpp ----
@@ -10976,7 +10976,7 @@ std::string WorldMapGeoJSON();
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║  FTXUI BadWolf — High-Level Terminal UI API                              ║
 // ║  Single-include header. Include this file to access all ftxui::ui        ║
-// ║  components. See https://louiscrocker.github.io/FTXUI_BADWOLF/          ║
+// ║  components. See https://louiscrocker.github.io/BADWOLF_FTXUI/          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 #ifndef FTXUI_UI_HPP
 #define FTXUI_UI_HPP
@@ -47956,4 +47956,4 @@ std::string WorldMapGeoJSON() {
 }  // namespace ftxui::ui
 #endif  // BADWOLF_IMPLEMENTATION
 
-#endif  // FTXUI_BADWOLF_HPP
+#endif  // BADWOLF_FTXUI_HPP

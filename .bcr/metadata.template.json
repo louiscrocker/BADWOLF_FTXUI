@@ -1,5 +1,5 @@
 {
-  "homepage": "https://github.com/louiscrocker/FTXUI_BADWOLF",
+  "homepage": "https://github.com/louiscrocker/BADWOLF_FTXUI",
   "maintainers": [
     {
       "name": "Arthur Sonzogni",
@@ -9,7 +9,7 @@
     }
   ],
   "repository": [
-    "github:louiscrocker/FTXUI_BADWOLF"
+    "github:louiscrocker/BADWOLF_FTXUI"
   ],
   "versions": [],
   "yanked_versions": {}

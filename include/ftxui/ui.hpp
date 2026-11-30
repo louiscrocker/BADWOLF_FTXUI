@@ -6,7 +6,7 @@
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║  FTXUI BadWolf — High-Level Terminal UI API                              ║
 // ║  Single-include header. Include this file to access all ftxui::ui        ║
-// ║  components. See https://louiscrocker.github.io/FTXUI_BADWOLF/          ║
+// ║  components. See https://louiscrocker.github.io/BADWOLF_FTXUI/          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 #ifndef FTXUI_UI_HPP
 #define FTXUI_UI_HPP

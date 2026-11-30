@@ -113,7 +113,7 @@ window.Module = {
 
 const source = document.querySelector("#source");
 // The games are built from apps/<name>/main.cpp.
-source.href = "https://github.com/louiscrocker/FTXUI_BADWOLF/blob/main/" +
+source.href = "https://github.com/louiscrocker/BADWOLF_FTXUI/blob/main/" +
   (example.startsWith("games/")
     ? "apps/" + example.slice("games/".length) + "/main.cpp"
     : "examples/" + example + ".cpp");

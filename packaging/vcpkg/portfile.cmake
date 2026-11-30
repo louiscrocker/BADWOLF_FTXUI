@@ -1,6 +1,6 @@
 vcpkg_from_github(
   OUT_SOURCE_PATH SOURCE_PATH
-  REPO louiscrocker/FTXUI_BADWOLF
+  REPO louiscrocker/BADWOLF_FTXUI
   REF "v${VERSION}"
   SHA512 0  # placeholder — update with real SHA512 before publishing
   HEAD_REF main

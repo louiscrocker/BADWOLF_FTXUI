@@ -10,8 +10,8 @@ Usage:
 Output structure:
   [Banner + license]
   [Usage instructions]
-  #ifndef FTXUI_BADWOLF_HPP
-  #define FTXUI_BADWOLF_HPP
+  #ifndef BADWOLF_FTXUI_HPP
+  #define BADWOLF_FTXUI_HPP
 
   // DECLARATIONS SECTION
   // All headers from include/ftxui/ (screen, dom, component, and the
@@ -24,7 +24,7 @@ Output structure:
   // Each wrapped with a comment // ── source: src/ftxui/xxx.cpp ──
   #endif // BADWOLF_IMPLEMENTATION
 
-  #endif // FTXUI_BADWOLF_HPP
+  #endif // BADWOLF_FTXUI_HPP
 
 Mode A — Declarations only (default, include anywhere):
     #include "ftxui.hpp"   // Just class/function declarations + templates
@@ -483,7 +483,7 @@ BANNER = """\
 // voice_theme, nl_theme, codegen, wasm_bridge, web_bridge.
 //
 // FTXUI BadWolf — Functional Terminal (X) User Interface
-// https://github.com/louiscrocker/FTXUI_BADWOLF
+// https://github.com/louiscrocker/BADWOLF_FTXUI
 // Built on FTXUI by Arthur Sonzogni: https://github.com/ArthurSonzogni/FTXUI
 //
 // Copyright 2019 Arthur Sonzogni. All rights reserved.
@@ -593,8 +593,8 @@ def amalgamate(output_path: Path, check: bool = False) -> None:
 
     sections.append(IMPL_FOOTER)
 
-    text = (BANNER + "#ifndef FTXUI_BADWOLF_HPP\n#define FTXUI_BADWOLF_HPP\n\n"
-            + "".join(sections) + "\n#endif  // FTXUI_BADWOLF_HPP\n")
+    text = (BANNER + "#ifndef BADWOLF_FTXUI_HPP\n#define BADWOLF_FTXUI_HPP\n\n"
+            + "".join(sections) + "\n#endif  // BADWOLF_FTXUI_HPP\n")
 
     if check:
         # Universal newlines on both sides: a Windows checkout has CRLF.

@@ -32,7 +32,7 @@ Add `ftxui::ui` to your CMake target after the standard FTXUI setup:
 ```cmake
 include(FetchContent)
 FetchContent_Declare(ftxui
-  GIT_REPOSITORY https://github.com/louiscrocker/FTXUI_BADWOLF
+  GIT_REPOSITORY https://github.com/louiscrocker/BADWOLF_FTXUI
   GIT_TAG v1.0.0
 )
 FetchContent_MakeAvailable(ftxui)

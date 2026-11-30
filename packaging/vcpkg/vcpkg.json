@@ -2,7 +2,7 @@
   "name": "ftxui-badwolf",
   "version": "1.0.0",
   "description": "FTXUI BadWolf — Functional Terminal (X) User Interface, C++ TUI library with React-inspired API",
-  "homepage": "https://github.com/louiscrocker/FTXUI_BADWOLF",
+  "homepage": "https://github.com/louiscrocker/BADWOLF_FTXUI",
   "license": "MIT",
   "dependencies": []
 }

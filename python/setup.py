@@ -9,5 +9,5 @@ setup(
     package_data={"pyftxui": ["*.pyi", "*.so", "*.pyd"]},
     python_requires=">=3.8",
     description="FTXUI BadWolf Python bindings",
-    url="https://github.com/louiscrocker/FTXUI_BADWOLF",
+    url="https://github.com/louiscrocker/BADWOLF_FTXUI",
 )
