@@ -1,0 +1,112 @@
+name: Documentation
+
+on:
+  # Manual (Actions -> Run workflow) or a v* tag only; see build.yaml.
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+concurrency:
+  # A newer push cancels a run still going for an older one.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0   # Need full history.
+          fetch-tags: true # Need tags.
+
+
+      - name: "Install cmake"
+        uses: lukka/get-cmake@latest
+
+      - name: "Install emsdk"
+        uses: mymindstorm/setup-emsdk@v7
+
+      - name: "Install Doxygen"
+        uses: ssciwr/doxygen-install@v1
+        with:
+          version: '1.12.0'
+
+      - name: "Install Graphviz"
+        run: >
+          sudo apt-get update;
+          sudo apt-get install graphviz;
+
+      # The script archives the branch "main". A tag checkout has
+      # origin/main but no local main, and `git archive main` failed.
+      - name: "Build documentation"
+        run: |
+          git rev-parse --verify --quiet main || git branch main origin/main
+          python3 ./tools/build_multiversion_doc.py
+
+      - name: "Build examples"
+        run: >
+          mkdir -p multiversion_docs/main/examples;
+          mkdir build;
+          cd build;
+          emcmake cmake ..
+          -DCMAKE_BUILD_TYPE=Release
+          -DFTXUI_BUILD_DOCS=ON
+          -DFTXUI_BUILD_EXAMPLES=ON
+          -DFTXUI_BUILD_TESTS=OFF
+          -DFTXUI_BUILD_TESTS_FUZZER=OFF
+          -DFTXUI_ENABLE_INSTALL=OFF
+          -DFTXUI_DEV_WARNINGS=OFF;
+          cmake --build .;
+          rsync -amv
+          --include='*/'
+          --include='*.html'
+          --include='*.css'
+          --include='*.mjs'
+          --include='*.js'
+          --include='*.wasm'
+          --exclude='*'
+          examples
+          ../multiversion_docs/
+
+      # The published site (owner decision, 2026-11-21: publish it):
+      #   /           the hand-written site in docs/
+      #   /api/       the Doxygen reference built above
+      #   /examples/  every example built for the browser; the site's
+      #               "run in your browser" panels load them from here
+      - name: "Assemble the site"
+        run: |
+          mkdir site
+          cp -r docs/. site/
+          rm -f site/_config.yml site/api-reference.md
+          touch site/.nojekyll
+          mv multiversion_docs/examples site/examples
+          # The pages with a live demo register this at the site root.
+          cp examples/sw.js site/sw.js
+          mv multiversion_docs site/api
+          test -f site/index.html
+          test -f site/examples/index.html
+          test -f site/examples/ui/ftxui_example_showcase.wasm
+
+      - name: "Upload the site"
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  # Deploys from main only: the github-pages environment does not accept
+  # a tag. A v* tag builds the site (above) and leaves the live one alone.
+  deploy:
+    needs: documentation
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: "Deploy to GitHub Pages"
+        id: deployment
+        uses: actions/deploy-pages@v4

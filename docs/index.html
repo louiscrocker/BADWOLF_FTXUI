@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FTXUI BadWolf — The C++ Terminal UI Framework</title>
+  <meta name="description" content="FTXUI BadWolf: React-inspired C++ terminal UI framework. Zero dependencies. 3D braille globe, GeoJSON maps, reactive state, Python bindings.">
+  <meta property="og:title" content="FTXUI BadWolf — The C++ Terminal UI Framework">
+  <meta property="og:description" content="Build beautiful terminal UIs in C++. Zero dependencies, 3D globe, GeoJSON maps.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://louiscrocker.github.io/FTXUI_BADWOLF/">
+  <link rel="stylesheet" href="css/glass.css">
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-animated" aria-hidden="true">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="bg-orb bg-orb-4"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="glass-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-text">🐺 FTXUI BadWolf</span>
+      <span class="nav-logo-tag">The C++ Terminal UI Framework</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="features.html" class="nav-link">Features</a>
+      <a href="getting-started.html" class="nav-link">Get Started</a>
+      <a href="api.html" class="nav-link">API</a>
+      <a href="examples.html" class="nav-link">Examples</a>
+
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">Components <span class="chevron">▾</span></button>
+        <div class="nav-dropdown-menu">
+          <a href="colors.html">🎨 Colors &amp; Styling</a>
+          <a href="typewriter.html">⌨️ Typewriter &amp; Console</a>
+          <a href="json.html">📄 JSON</a>
+          <a href="sql.html">🗄️ SQL &amp; DataFrame</a>
+          <a href="layout.html">📐 Constraint Layout</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">Platform <span class="chevron">▾</span></button>
+        <div class="nav-dropdown-menu">
+          <a href="live-data.html">📡 Live Data</a>
+          <a href="distributed.html">🌐 Distributed State</a>
+          <a href="collab.html">👥 Collab Sessions</a>
+          <a href="registry.html">📦 Component Registry</a>
+          <a href="llm-bridge.html">🤖 LLM Bridge</a>
+          <a href="codegen.html">⚙️ AI Code Generator</a>
+          <a href="nl-theming.html">🎨 AI Theming</a>
+          <a href="voice.html">🎙 Voice Control</a>
+          <a href="playground.html">🌐 Playground</a>
+          <a href="webgl.html">⚡ WebGL Renderer</a>
+          <a href="video.html">📺 Video Player</a>
+          <a href="hot-reload.html">🔥 Hot Reload</a>
+          <a href="plugins.html">🔌 Plugin System</a>
+          <a href="multiplayer.html">🎮 Multiplayer Games</a>
+          <a href="web-bridge.html">🌐 Web Bridge</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">Docs <span class="chevron">▾</span></button>
+        <div class="nav-dropdown-menu">
+          <a href="deep-dive.html">🔬 Technical Deep Dive</a>
+        </div>
+      </div>
+
+      <a href="https://github.com/louiscrocker/FTXUI_BADWOLF" target="_blank" rel="noopener" class="nav-github">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
+    <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="section-label">Open Source · MIT License · C++20</span>
+      <h1>Build <span class="gradient-text-hero">Beautiful Terminal UIs</span> in C++</h1>
+      <p class="subtitle">
+        React-inspired. <strong>Zero dependencies.</strong><br>
+        A TUI framework with a 3D braille globe, live GeoJSON maps,<br>
+        reactive state, and first-class Python &amp; Rust bindings.
+      </p>
+      <div class="hero-actions">
+        <a href="getting-started.html" class="btn-primary">Get Started →</a>
+        <a href="https://github.com/louiscrocker/FTXUI_BADWOLF" target="_blank" rel="noopener" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+    <div class="hero-terminal" style="width:100%;max-width:580px;margin:0 auto;">
+      <div class="terminal-window">
+        <div class="terminal-titlebar">
+          <span class="terminal-dot terminal-dot-red"></span>
+          <span class="terminal-dot terminal-dot-yellow"></span>
+          <span class="terminal-dot terminal-dot-green"></span>
+          <span class="terminal-title">bash — ftxui demo</span>
+        </div>
+        <div class="terminal-body">
+          <span class="terminal-output" id="terminal-output"></span><span class="terminal-cursor"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<section style="padding: 0 2rem 3rem;">
+  <div class="stats-bar animate-on-scroll">
+    <div class="stat-badge"><span class="stat-icon">🧩</span><span class="stat-val">Zero</span><span class="stat-label">dependencies</span></div>
+    <div class="stat-badge"><span class="stat-icon">✅</span><span class="stat-val">1,153</span><span class="stat-label">tests</span></div>
+    <div class="stat-badge"><span class="stat-icon">🌍</span><span class="stat-val">Real</span><span class="stat-label">GeoJSON</span></div>
+    <div class="stat-badge"><span class="stat-icon">🐍</span><span class="stat-label">Python bindings</span></div>
+    <div class="stat-badge"><span class="stat-icon">🦀</span><span class="stat-label">Rust FFI</span></div>
+    <div class="stat-badge"><span class="stat-icon">🔧</span><span class="stat-label">C API</span></div>
+    <div class="stat-badge"><span class="stat-icon">📋</span><span class="stat-label">Single header</span></div>
+  </div>
+</section>
+
+<!-- Live demo -->
+<section class="section" style="padding-top:0;" data-live-section>
+  <div class="section-inner" style="max-width:1000px;">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">Try it</span>
+      <h2>Run it in your browser</h2>
+      <p>No install. This is the C++ globe example, compiled to WebAssembly and drawn in a terminal on this page.</p>
+    </div>
+    <div class="live-demo" data-example="ui/globe_demo"></div>
+  </div>
+</section>
+
+<!-- Games -->
+<section class="section" style="padding-top:0;" id="games" data-live-section>
+  <div class="section-inner" style="max-width:1000px;">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">Games</span>
+      <h2>Six games, one source file each</h2>
+      <p>Each starts playing itself. Click inside the terminal and press Enter to take over.</p>
+    </div>
+    <h3 style="margin:1.5rem 0 0.5rem;">Snake <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/blob/main/apps/ftsnake/main.cpp" style="font-size:0.8rem;font-weight:400;color:var(--teal-light);">source</a></h3>
+    <p style="color:var(--text-secondary);margin:0 0 0.75rem;">Drawn in braille dots on a canvas. Arrow keys steer.</p>
+    <div class="live-demo" data-example="games/ftsnake"></div>
+    <h3 style="margin:1.5rem 0 0.5rem;">Merge <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/blob/main/apps/ftmerge/main.cpp" style="font-size:0.8rem;font-weight:400;color:var(--teal-light);">source</a></h3>
+    <p style="color:var(--text-secondary);margin:0 0 0.75rem;">Slide the tiles; equal tiles merge. Arrow keys move.</p>
+    <div class="live-demo" data-example="games/ftmerge"></div>
+    <h3 style="margin:1.5rem 0 0.5rem;">Life <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/blob/main/apps/ftlife/main.cpp" style="font-size:0.8rem;font-weight:400;color:var(--teal-light);">source</a></h3>
+    <p style="color:var(--text-secondary);margin:0 0 0.75rem;">Conway's Game of Life, one cell per braille dot. Draw with the mouse; 1-5 load patterns.</p>
+    <div class="live-demo" data-example="games/ftlife"></div>
+    <h3 style="margin:1.5rem 0 0.5rem;">Space <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/blob/main/apps/ftspace/main.cpp" style="font-size:0.8rem;font-weight:400;color:var(--teal-light);">source</a></h3>
+    <p style="color:var(--text-secondary);margin:0 0 0.75rem;">A fixed shooter with particles. Left and right glide, down stops, space fires.</p>
+    <div class="live-demo" data-example="games/ftspace"></div>
+    <h3 style="margin:1.5rem 0 0.5rem;">Chess <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/blob/main/apps/ftchess/main.cpp" style="font-size:0.8rem;font-weight:400;color:var(--teal-light);">source</a></h3>
+    <p style="color:var(--text-secondary);margin:0 0 0.75rem;">Play white against a small engine. Arrow keys and Enter, or the mouse, move a piece.</p>
+    <div class="live-demo" data-example="games/ftchess"></div>
+    <h3 style="margin:1.5rem 0 0.5rem;">Rogue <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/blob/main/apps/ftrogue/main.cpp" style="font-size:0.8rem;font-weight:400;color:var(--teal-light);">source</a></h3>
+    <p style="color:var(--text-secondary);margin:0 0 0.75rem;">Five generated levels by torchlight. Arrow keys move and attack, p drinks a potion, Enter takes the stairs.</p>
+    <div class="live-demo" data-example="games/ftrogue"></div>
+  </div>
+</section>
+
+<!-- Features Grid -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">What's included</span>
+      <h2>Everything You Need to Ship <span class="gradient-text">Beautiful Terminal Apps</span></h2>
+      <p>30+ high-level components, reactive state, live maps, 3D globe, and bindings for every language.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card animate-on-scroll animate-delay-1">
+        <div class="feature-icon">🏗️</div>
+        <h3>High-Level API</h3>
+        <p>The <code style="color:var(--teal-light)">ftxui::ui</code> namespace provides 30+ components: Form, DataTable, Layout, Dialog, Wizard, CommandPalette — all via builder chains.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-2">
+        <div class="feature-icon">📊</div>
+        <h3>Braille Charts</h3>
+        <p>LineChart, BarChart, ScatterPlot, Sparkline, Histogram — all rendered in high-res 2×4 braille dots. Adaptive sizing fills any terminal.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-3">
+        <div class="feature-icon">🗺️</div>
+        <h3>GeoJSON Maps</h3>
+        <p>Real NE110m Natural Earth data. Pan, zoom, mouse interaction, custom overlays, marker pins, and great-circle arcs between cities.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-1">
+        <div class="feature-icon">🌐</div>
+        <h3>3D Spinning Globe</h3>
+        <p>Orthographic projection rendered in braille. Animates at 20fps in a background thread. City overlays, rotation control, mouse pan.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-2">
+        <div class="feature-icon">⚛️</div>
+        <h3>Reactive State</h3>
+        <p><code style="color:var(--teal-light)">Reactive&lt;T&gt;</code>, <code style="color:var(--teal-light)">Computed&lt;T&gt;</code>, <code style="color:var(--teal-light)">ReactiveGroup</code> — mutex-safe, re-entrant, triggers UI refresh automatically.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-3">
+        <div class="feature-icon">⚙️</div>
+        <h3>Process Runner</h3>
+        <p>Fork/exec child processes, stream stdout/stderr in real-time to a log panel, send SIGTERM. The backbone of ftgit and ftdb.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-1">
+        <div class="feature-icon">📝</div>
+        <h3>Markdown Renderer</h3>
+        <p>Full inline parser: bold, italic, code, headings, lists, links. Scrollable viewport. Perfect for help screens and README viewers.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-2">
+        <div class="feature-icon">📋</div>
+        <h3>Virtual List</h3>
+        <p>O(visible) rendering. 50,000 rows scroll as fast as 50. Custom row renderer, keyboard navigation, mouse scroll, selection callbacks.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-3">
+        <div class="feature-icon">📑</div>
+        <h3>Sortable Table</h3>
+        <p>Click column headers to sort, type to filter, paginate with keyboard. Generic over any struct via column definitions.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-1">
+        <div class="feature-icon">🖱️</div>
+        <h3>Full Mouse Support</h3>
+        <p>GeoMap drag &amp; zoom, table row clicks, button hover, scroll wheel. Every component respects mouse events.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-2">
+        <div class="feature-icon">🔍</div>
+        <h3>Debug Overlay</h3>
+        <p>Press <kbd style="background:rgba(255,255,255,0.1);padding:0 4px;border-radius:3px;">Ctrl+D</kbd> to toggle: render time, event rate, component tree, memory usage.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-3">
+        <div class="feature-icon">🐍</div>
+        <h3>Python Bindings</h3>
+        <p>pybind11 bindings, built from <code style="color:var(--teal-light)">python/</code> in the repository (not on PyPI yet). GIL-safe with <code>py::gil_scoped_release</code> during render. Full API parity.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-1">
+        <div class="feature-icon">🔧</div>
+        <h3>C API</h3>
+        <p><code style="color:var(--teal-light)">libftxui-c</code> — opaque handle types, language-agnostic. Caller-owns memory model. Use from any language with FFI.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-2">
+        <div class="feature-icon">🦀</div>
+        <h3>Rust FFI</h3>
+        <p>Type-safe RAII wrappers over the C API. Idiomatic Rust: <code style="color:var(--teal-light)">Drop</code> frees handles, builder pattern matches Rust conventions.</p>
+      </div>
+      <div class="feature-card animate-on-scroll animate-delay-3">
+        <div class="feature-icon">🚀</div>
+        <h3>Killer Apps</h3>
+        <p>Three reference apps: <strong>ftop</strong> (system monitor), <strong>ftgit</strong> (Git TUI), <strong>ftdb</strong> (SQLite browser). Ship-ready and open source.</p>
+      </div>
+      <div class="glass-card">
+        <div class="feature-icon">🌐</div>
+        <h3>WebAssembly</h3>
+        <p>Compile any BadWolf app to WASM. Run terminal UIs in the browser with zero backend.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Installation Section -->
+<section class="section" style="padding-top:0;">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">Installation</span>
+      <h2>Up and Running in <span class="gradient-text">Under 5 Minutes</span></h2>
+    </div>
+    <div class="tab-container animate-on-scroll" style="max-width:800px;margin:0 auto;">
+      <div class="tab-header">
+        <button class="tab-btn">FetchContent</button>
+        <button class="tab-btn">vcpkg</button>
+        <button class="tab-btn">Single Header</button>
+        <button class="tab-btn">Python</button>
+      </div>
+      <div class="tab-panel">
+        <div class="code-block"><pre><span class="cmt"># CMakeLists.txt</span>
+<span class="fn">cmake_minimum_required</span>(<span class="type">VERSION</span> <span class="num">3.14</span>)
+<span class="fn">project</span>(myapp)
+
+<span class="fn">include</span>(<span class="type">FetchContent</span>)
+<span class="fn">FetchContent_Declare</span>(ftxui
+  <span class="type">GIT_REPOSITORY</span> <span class="str">https://github.com/louiscrocker/FTXUI_BADWOLF</span>
+  <span class="type">GIT_TAG</span>        <span class="str">main</span>
+)
+<span class="fn">FetchContent_MakeAvailable</span>(ftxui)
+
+<span class="fn">add_executable</span>(myapp main.cpp)
+<span class="fn">target_link_libraries</span>(myapp <span class="type">PRIVATE</span>
+    ftxui::ui       <span class="cmt"># High-level API (includes dom + component + screen)</span>
+)</pre></div>
+      </div>
+      <div class="tab-panel">
+        <div class="code-block"><pre><span class="cmt"># FTXUI BadWolf is not in the vcpkg registry yet. The "ftxui" port there is</span>
+<span class="cmt"># upstream FTXUI, without ftxui::ui. Until it is, use FetchContent (first tab).</span>
+<span class="cmt"># Once it is published:</span>
+
+<span class="cmt"># CMakeLists.txt</span>
+<span class="fn">find_package</span>(ftxui <span class="type">CONFIG REQUIRED</span>)
+<span class="fn">target_link_libraries</span>(myapp <span class="type">PRIVATE</span> ftxui::ui)</pre></div>
+      </div>
+      <div class="tab-panel">
+        <div class="code-block"><pre><span class="cmt">// Download ftxui.hpp and drop it next to your main.cpp</span>
+<span class="cmt">// No CMake required — just compile:</span>
+<span class="cmt">// g++ -std=c++20 -pthread main.cpp -o myapp</span>
+
+<span class="pp">#define BADWOLF_IMPLEMENTATION</span>
+<span class="pp">#include "ftxui.hpp"</span>
+
+<span class="kw">using namespace</span> <span class="ns">ftxui::ui</span>;
+
+<span class="type">int</span> <span class="fn">main</span>() {
+    <span class="fn">RunFullscreen</span>(<span class="fn">Text</span>(<span class="str">"Hello from FTXUI!"</span>));
+}</pre></div>
+      </div>
+      <div class="tab-panel">
+        <div class="code-block"><pre><span class="cmt"># Not on PyPI yet: build the bindings from the repository (python/README.md)</span>
+
+<span class="cmt"># main.py</span>
+<span class="kw">import</span> pyftxui <span class="kw">as</span> ui
+
+app = ui.Layout.vertical([
+    ui.text(<span class="str">"Hello from pyftxui!"</span>),
+    ui.LineChart().series(<span class="str">"cpu"</span>, data).build(),
+])
+ui.run_fullscreen(app)</pre></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="getting-started.html" class="btn-primary">Full Getting Started Guide →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="glass-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span style="font-size:1.75rem;font-weight:900;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">FTXUI BadWolf</span>
+        <p>The C++ Terminal UI Framework. React-inspired, zero-dependency, production-ready.</p>
+        <p class="footer-tagline">Zero dependencies. Bare metal speed. Maximum beauty.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Docs</h4>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="api.html">API Reference</a>
+        <a href="features.html">Features</a>
+        <a href="examples.html">Examples</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="deep-dive.html">Technical Deep Dive</a>
+        <a href="https://github.com/louiscrocker/FTXUI_BADWOLF" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/louiscrocker/FTXUI_BADWOLF/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 FTXUI BadWolf Contributors. MIT License.</span>
+      <span>Built with C++20 • <a href="https://github.com/louiscrocker/FTXUI_BADWOLF" class="text-link" target="_blank" rel="noopener">Star on GitHub ⭐</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

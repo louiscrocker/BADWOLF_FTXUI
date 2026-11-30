@@ -1,0 +1,66 @@
+name: Python Bindings
+
+# macOS legs run only on a manual dispatch (Actions -> Run workflow) or a v*
+# tag: macOS runners cost ten times Linux on a private repository, and in
+# September 2026 macOS minutes elsewhere used the account's whole Actions
+# allowance and stopped CI on every repository.
+
+on:
+  # Manual (Actions -> Run workflow) or a v* tag only; see build.yaml.
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+concurrency:
+  # A newer push cancels a run still going for an older one.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-python:
+    name: "Python ${{ matrix.python }}, ${{ matrix.os }}"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON((github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')) && '[{"os":"ubuntu-latest","python":"3.10"},{"os":"ubuntu-latest","python":"3.12"},{"os":"macos-latest","python":"3.12"}]' || '[{"os":"ubuntu-latest","python":"3.10"},{"os":"ubuntu-latest","python":"3.12"}]') }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install pybind11
+        run: pip install pybind11 pytest
+
+      # Name the interpreter: left to itself CMake found the runner's
+      # /usr/bin/python3.12 on the 3.10 leg and built a module 3.10 can't load.
+      - name: Configure (with Python bindings)
+        run: |
+          cmake -S . -B build \
+            -DPython3_EXECUTABLE="$(which python)" \
+            -DPYTHON_EXECUTABLE="$(which python)" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DFTXUI_BUILD_PYTHON_BINDINGS=ON \
+            -DFTXUI_BUILD_EXAMPLES=OFF \
+            -DFTXUI_BUILD_TESTS=OFF
+
+      - name: Build Python module
+        # A bare --parallel is an unbounded make -j: the ui sources ran the
+        # runner out of memory and the build was killed (exit 143).
+        run: cmake --build build --parallel 4 --target _ftxui
+
+      # python/CMakeLists.txt writes the module into python/pyftxui/, so it
+      # is imported through the package, as users do.
+      - name: Smoke test import
+        run: |
+          cd python
+          python -c "
+          import pyftxui.components as ui
+          print('pyftxui import: OK')
+          el = ui.text('Hello', bold=True)
+          print('element creation: OK')
+          "

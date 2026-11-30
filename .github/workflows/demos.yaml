@@ -1,0 +1,109 @@
+name: Demo Recording
+
+on:
+  # Manual (Actions -> Run workflow) or a v* tag only; see build.yaml.
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+concurrency:
+  # A newer push cancels a run still going for an older one.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Records the README's GIFs with VHS (https://github.com/charmbracelet/vhs)
+# from the tapes in doc/demos/, and keeps them as a run artifact. Nothing is
+# committed from here: download the artifact, look at the recordings, and
+# commit the ones worth keeping into doc/demos/.
+jobs:
+  record-demos:
+    name: Record terminal demo GIFs
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build gcc g++ fonts-dejavu-core
+
+      - name: Configure CMake
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DFTXUI_BUILD_EXAMPLES=ON \
+            -DFTXUI_BUILD_APPS=ON
+
+      - name: Build the demos
+        run: >
+          cmake --build build --parallel --target
+          ftop
+          ftxui_example_globe_demo
+          ftxui_example_charts_demo
+          ftxui_example_command_palette_demo
+          ftsnake
+          ftmerge
+          ftlife
+          ftspace
+          ftchess
+          ftrogue
+
+      - name: Record ftop
+        uses: charmbracelet/vhs-action@v2
+        with:
+          path: doc/demos/ftop.tape
+
+      - name: Record the globe
+        uses: charmbracelet/vhs-action@v2
+        with:
+          path: doc/demos/globe.tape
+
+      - name: Record the charts
+        uses: charmbracelet/vhs-action@v2
+        with:
+          path: doc/demos/charts.tape
+
+      - name: Record the command palette
+        uses: charmbracelet/vhs-action@v2
+        with:
+          path: doc/demos/command_palette.tape
+
+      - name: Record ftsnake
+        uses: charmbracelet/vhs-action@v2
+        with:
+          path: doc/demos/ftsnake.tape
+
+      - name: Record ftmerge
+        uses: charmbracelet/vhs-action@v2
+        with:
+          path: doc/demos/ftmerge.tape
+
+      - name: Record ftlife
+        uses: charmbracelet/vhs-action@v2
+        with:
+          path: doc/demos/ftlife.tape
+
+      - name: Record ftspace
+        uses: charmbracelet/vhs-action@v2
+        with:
+          path: doc/demos/ftspace.tape
+
+      - name: Record ftchess
+        uses: charmbracelet/vhs-action@v2
+        with:
+          path: doc/demos/ftchess.tape
+
+      - name: Record ftrogue
+        uses: charmbracelet/vhs-action@v2
+        with:
+          path: doc/demos/ftrogue.tape
+
+      - name: Upload the recordings
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-recordings
+          path: |
+            doc/demos/*.gif
+            doc/demos/*.png
+          retention-days: 30

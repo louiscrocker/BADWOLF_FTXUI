@@ -1,0 +1,69 @@
+name: Apps Build
+
+# macOS legs run only on a manual dispatch (Actions -> Run workflow) or a v*
+# tag: macOS runners cost ten times Linux on a private repository, and in
+# September 2026 macOS minutes elsewhere used the account's whole Actions
+# allowance and stopped CI on every repository.
+
+on:
+  # Manual (Actions -> Run workflow) or a v* tag only; see build.yaml.
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+concurrency:
+  # A newer push cancels a run still going for an older one.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apps-windows:
+    name: "Apps: windows-latest (ftop and the games)"
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DFTXUI_BUILD_APPS=ON -DFTXUI_BUILD_EXAMPLES=OFF -DFTXUI_BUILD_TESTS=OFF
+
+      - name: Build ftop and the games
+        run: cmake --build build --config Release --parallel --target ftop ftsnake ftmerge ftlife ftspace ftchess ftrogue
+
+  build-apps:
+    name: "Apps: ${{ matrix.os }}"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')) && '["ubuntu-latest","macos-latest"]' || '["ubuntu-latest"]') }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build libsqlite3-dev
+
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: brew install cmake ninja sqlite3 || true
+
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DFTXUI_BUILD_APPS=ON \
+            -DFTXUI_BUILD_EXAMPLES=OFF \
+            -DFTXUI_BUILD_TESTS=OFF
+
+      - name: Build apps
+        run: cmake --build build --parallel --target ftop ftgit || cmake --build build --parallel
+
+      - name: Build the games
+        run: cmake --build build --parallel --target ftsnake ftmerge ftlife ftspace ftchess ftrogue
+
+      - name: Smoke test ftop
+        run: timeout 2 build/apps/ftop || true
+
+      - name: Smoke test ftgit
+        run: timeout 2 build/apps/ftgit . || true

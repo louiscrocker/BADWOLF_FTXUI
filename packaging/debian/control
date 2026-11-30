@@ -1,0 +1,45 @@
+Source: ftxui-badwolf
+Section: libs
+Priority: optional
+Maintainer: Arthur Sonzogni <sonzogniarthur@gmail.com>
+Build-Depends: debhelper-compat (= 13), cmake (>= 3.14), g++ (>= 10)
+Standards-Version: 4.6.0
+Homepage: https://github.com/louiscrocker/FTXUI_BADWOLF
+Vcs-Browser: https://github.com/louiscrocker/FTXUI_BADWOLF
+Vcs-Git: https://github.com/louiscrocker/FTXUI_BADWOLF.git
+
+Package: libftxui-badwolf-dev
+Version: 1.0.0
+Section: libdevel
+Priority: optional
+Architecture: any
+Depends: libftxui1.0.0 (= ${binary:Version}), libc6-dev, libstdc++-dev
+Description: FTXUI BadWolf — Functional Terminal User Interface library (development files)
+ A C++20 library for building rich terminal user interfaces with a
+ React-inspired component model, braille charts, GeoJSON maps, and more.
+ .
+ This package contains the headers and CMake config needed to build
+ applications against FTXUI.
+
+Package: libftxui1.0.0
+Version: 1.0.0
+Section: libs
+Priority: optional
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: FTXUI BadWolf — Functional Terminal User Interface library (runtime)
+ A C++20 library for building rich terminal user interfaces with a
+ React-inspired component model, braille charts, GeoJSON maps, and more.
+ .
+ This package contains the shared libraries: ftxui-screen, ftxui-dom,
+ ftxui-component, and ftxui-ui.
+
+Package: badwolf-tools
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: any
+Depends: ${misc:Depends}
+Description: FTXUI CLI scaffolding tool
+ The `ftxui` command-line tool for creating new FTXUI projects,
+ listing demos, and scaffolding boilerplate C++ TUI applications.

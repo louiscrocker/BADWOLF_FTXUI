@@ -1,0 +1,10 @@
+title: FTXUI BadWolf
+description: The C++ Terminal UI Framework — React-inspired, zero dependencies
+url: https://louiscrocker.github.io
+baseurl: /FTXUI_BADWOLF
+theme: null
+plugins: []
+exclude:
+  - css/
+  - js/
+  - "*.html"
